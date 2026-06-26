@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Radiant Technologies | Multi-Divisional B2B Engineering & Digital Hub</title>
+    <!-- Tailwind CSS for modern layouts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandOrange: '#FF5500',
+                        brandCharcoal: '#1E2229',
+                        brandOnyx: '#121418',
+                        brandCyan: '#00A8CC',
+                        brandSlateBlue: '#4A90E2',
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts: Montserrat & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons for professional symbols -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Three.js for immersive 3D simulations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <style>
+        /* Custom styles to elevate visual depth & animations */
+        .glassmorphism {
+            background: rgba(30, 34, 41, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .text-glow-orange {
+            text-shadow: 0 0 15px rgba(255, 85, 0, 0.4);
+        }
+        .text-glow-cyan {
+            text-shadow: 0 0 15px rgba(0, 168, 204, 0.4);
+        }
+        .orange-border-glow:hover {
+            box-shadow: 0 0 25px rgba(255, 85, 0, 0.25);
+            border-color: #FF5500;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #121418;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #FF5500;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #e04b00;
+        }
+    </style>
+</head>
+<body class="bg-brandOnyx text-gray-100 font-body antialiased selection:bg-brandOrange selection:text-white">
+
+    <!-- Floating Header & Navigation -->
+    <header class="fixed top-0 left-0 w-full z-50 transition-all duration-300 py-4 px-4 sm:px-8" id="mainHeader">
+        <div class="max-w-7xl mx-auto flex items-center justify-between glassmorphism px-6 py-3 rounded-2xl shadow-2xl">
+            <!-- Brand Logo with original diamond emblem -->
+            <a href="#home" class="flex items-center gap-3 group focus:outline-none">
+                <div class="relative w-10 h-10 flex items-center justify-center bg-brandOrange rotate-45 rounded transition-transform duration-500 group-hover:rotate-[225deg] shadow-lg shadow-brandOrange/35">
+                    <span class="-rotate-45 font-heading font-black text-white text-lg transition-transform duration-500 group-hover:rotate-[-225deg]">R</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-heading font-extrabold tracking-wider text-white text-base sm:text-lg leading-none">RADIANT</span>
+                    <span class="text-[9px] text-brandOrange tracking-[0.25em] font-semibold leading-none mt-1">TECHNOLOGIES</span>
+                </div>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8">
+                <a href="#home" class="text-sm font-semibold tracking-wider hover:text-brandOrange transition-colors text-white relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brandOrange hover:after:w-full after:transition-all">HOME</a>
+                <a href="#pillars" class="text-sm font-semibold tracking-wider hover:text-brandOrange transition-colors text-gray-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brandOrange hover:after:w-full after:transition-all">OUR PILLARS</a>
+                <a href="#compliance" class="text-sm font-semibold tracking-wider hover:text-brandOrange transition-colors text-gray-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brandOrange hover:after:w-full after:transition-all">TRUST & SAFETY</a>
+                <a href="#projects" class="text-sm font-semibold tracking-wider hover:text-brandOrange transition-colors text-gray-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brandOrange hover:after:w-full after:transition-all">PORTFOLIO</a>
+                <a href="#leadership" class="text-sm font-semibold tracking-wider hover:text-brandOrange transition-colors text-gray-300 relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-[2px] after:bg-brandOrange hover:after:w-full after:transition-all">LEADERSHIP</a>
+            </nav>
+
+            <!-- CTA Actions -->
+            <div class="hidden sm:flex items-center gap-4">
+                <a href="mailto:radianttechnologies73@gmail.com" class="text-gray-300 hover:text-white transition-colors text-xs flex items-center gap-2">
+                    <i class="fa-solid fa-envelope text-brandOrange"></i>
+                    <span class="hidden lg:inline">radianttechnologies73@gmail.com</span>
+                </a>
+                <a href="#rfq" class="bg-brandOrange hover:bg-brandOrange/90 text-white font-heading font-bold text-xs tracking-wider px-5 py-2.5 rounded-xl transition-all hover:scale-105 active:scale-95 shadow-lg shadow-brandOrange/20">
+                    GET A QUOTE
+                </a>
+            </div>
+
+            <!-- Mobile Menu Toggle Button -->
+            <button class="md:hidden flex flex-col justify-between w-6 h-5 text-white focus:outline-none" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+                <span class="w-full h-[2px] bg-white rounded transition-transform" id="bar1"></span>
+                <span class="w-full h-[2px] bg-white rounded transition-opacity" id="bar2"></span>
+                <span class="w-full h-[2px] bg-white rounded transition-transform" id="bar3"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Navigation Menu -->
+    <div class="fixed inset-0 bg-brandOnyx/95 z-40 transform translate-x-full transition-transform duration-500 ease-in-out flex flex-col justify-center px-8" id="mobileDrawer">
+        <nav class="flex flex-col gap-8 text-left">
+            <a href="#home" class="mobile-nav-link text-3xl font-heading font-extrabold text-white hover:text-brandOrange transition-colors">HOME</a>
+            <a href="#pillars" class="mobile-nav-link text-3xl font-heading font-extrabold text-white hover:text-brandOrange transition-colors">OUR PILLARS</a>
+            <a href="#compliance" class="mobile-nav-link text-3xl font-heading font-extrabold text-white hover:text-brandOrange transition-colors">TRUST & SAFETY</a>
+            <a href="#projects" class="mobile-nav-link text-3xl font-heading font-extrabold text-white hover:text-brandOrange transition-colors">PORTFOLIO</a>
+            <a href="#leadership" class="mobile-nav-link text-3xl font-heading font-extrabold text-white hover:text-brandOrange transition-colors">LEADERSHIP</a>
+            <a href="#rfq" class="mobile-nav-link bg-brandOrange text-center text-white py-4 rounded-xl font-heading font-bold tracking-wider hover:bg-brandOrange/95 transition-all">GET A QUOTE</a>
+        </nav>
+        <div class="mt-16 border-t border-gray-800 pt-8 flex flex-col gap-4 text-gray-400">
+            <a href="tel:0114713343" class="flex items-center gap-3 text-sm hover:text-brandOrange transition-colors">
+                <i class="fa-solid fa-phone text-brandOrange"></i> 0114713343
+            </a>
+            <a href="mailto:radianttechnologies73@gmail.com" class="flex items-center gap-3 text-sm hover:text-brandOrange transition-colors">
+                <i class="fa-solid fa-envelope text-brandOrange"></i> radianttechnologies73@gmail.com
+            </a>
+            <div class="flex items-center gap-3 text-xs">
+                <i class="fa-solid fa-location-dot text-brandOrange"></i> Addis Ababa, Sabeh springs 201
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Banner with Interactive 3D Canvas & Premium Pinterest Background -->
+    <section id="home" class="relative min-h-screen pt-28 md:pt-0 flex items-center overflow-hidden">
+        <!-- Main Background Image with multi-layer overlays for high contrast and elegance -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://i.pinimg.com/1200x/ab/e1/38/abe13885449b56a818403f649c05ed55.jpg" alt="Industrial Grid Background" class="w-full h-full object-cover object-center opacity-40 scale-105 filter brightness-75 contrast-125" onerror="this.src='https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1600&q=80'">
+            <div class="absolute inset-0 bg-gradient-to-r from-brandOnyx via-brandOnyx/90 to-brandOnyx/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brandOnyx via-transparent to-brandOnyx/85"></div>
+            <!-- Abstract glowing grid background overlay -->
+            <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f242d_1px,transparent_1px),linear-gradient(to_bottom,#1f242d_1px,transparent_1px)] bg-[size:4rem_4rem] opacity-35"></div>
+        </div>
+
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brandOrange/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-brandCyan/10 rounded-full blur-[120px] pointer-events-none z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10 py-12">
+            <!-- Left Side Typography Content -->
+            <div class="lg:col-span-7 flex flex-col gap-6" data-aos="fade-up">
+                <div class="inline-flex items-center gap-2 bg-brandCharcoal/85 border border-white/10 rounded-full py-2 px-4 w-fit shadow-md">
+                    <span class="flex h-2.5 w-2.5 relative">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brandOrange opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-brandOrange"></span>
+                    </span>
+                    <span class="text-xs font-semibold tracking-widest text-gray-200 uppercase">Radiant Technologies Company Profile</span>
+                </div>
+
+                <h1 class="font-heading font-black text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.1]">
+                    Multi-Disciplinary <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brandOrange via-amber-500 to-brandCyan">Engineering & Digital</span> <br>
+                    Solutions.
+                </h1>
+
+                <p class="text-lg text-gray-200 max-w-xl leading-relaxed font-light">
+                    "Where you find <strong class="text-white font-semibold">Quality</strong>, quick response, and a reliable partnership." We bridge industrial electromechanical systems, high-tech software execution, and premium architecture.
+                </p>
+
+                <!-- Interactive Division Switcher in Hero -->
+                <div class="flex flex-wrap gap-3 mt-2">
+                    <button onclick="switchHeroScene('electro')" id="heroTabElectro" class="hero-tab-btn active px-4 py-2 rounded-xl text-xs font-heading font-bold tracking-wider border transition-all duration-300 flex items-center gap-2 bg-brandOrange text-white border-brandOrange shadow-lg shadow-brandOrange/25">
+                        <i class="fa-solid fa-gears"></i> ELECTROMECHANICAL
+                    </button>
+                    <button onclick="switchHeroScene('it')" id="heroTabIT" class="hero-tab-btn px-4 py-2 rounded-xl text-xs font-heading font-bold tracking-wider border border-gray-800 bg-brandCharcoal/60 hover:border-brandCyan/40 text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-network-wired"></i> SOFTWARE & IT
+                    </button>
+                    <button onclick="switchHeroScene('const')" id="heroTabConst" class="hero-tab-btn px-4 py-2 rounded-xl text-xs font-heading font-bold tracking-wider border border-gray-800 bg-brandCharcoal/60 hover:border-brandOrange/40 text-gray-400 hover:text-white transition-all duration-300 flex items-center gap-2">
+                        <i class="fa-solid fa-compass-drafting"></i> CONSTRUCTION
+                    </button>
+                </div>
+
+                <!-- Primary CTAs -->
+                <div class="flex flex-col sm:flex-row gap-4 mt-4">
+                    <a href="#pillars" class="bg-brandOrange hover:bg-brandOrange/95 text-white font-heading font-black text-sm tracking-widest px-8 py-4 rounded-xl shadow-xl shadow-brandOrange/20 hover:shadow-brandOrange/35 transition-all text-center flex items-center justify-center gap-3 group">
+                        EXPLORE OUR SERVICES
+                        <i class="fa-solid fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i>
+                    </a>
+                    <a href="#rfq" class="border border-white/20 bg-brandCharcoal/40 hover:bg-brandCharcoal/80 hover:border-brandOrange text-white font-heading font-black text-sm tracking-widest px-8 py-4 rounded-xl transition-all text-center flex items-center justify-center gap-2">
+                        REQUEST QUOTE <span class="text-brandOrange">/ RFQ</span>
+                    </a>
+                </div>
+
+                <!-- High-Value Performance Badges -->
+                <div class="grid grid-cols-3 gap-4 border-t border-gray-800/80 pt-8 mt-4">
+                    <div class="flex flex-col">
+                        <span class="text-2xl sm:text-3xl font-heading font-black text-white">100%</span>
+                        <span class="text-xs text-gray-300 tracking-wider">Quality Compliant</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl sm:text-3xl font-heading font-black text-brandOrange">Addis</span>
+                        <span class="text-xs text-gray-300 tracking-wider">Ababa HQ</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-2xl sm:text-3xl font-heading font-black text-brandCyan">B2B</span>
+                        <span class="text-xs text-gray-300 tracking-wider">Service Hub</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Side Interactive 3D Interactive Console -->
+            <div class="lg:col-span-5 h-[350px] sm:h-[450px] w-full relative group">
+                <!-- 3D Scene Controls Badge -->
+                <div class="absolute top-4 left-4 z-20 glassmorphism py-2 px-3 rounded-xl border border-white/10 flex items-center gap-2 pointer-events-none">
+                    <i class="fa-solid fa-cube text-brandOrange animate-spin"></i>
+                    <span class="text-[10px] font-heading font-black tracking-widest text-white" id="canvasStatusText">ACTIVE SYSTEM: GEARBOX ENGINE</span>
+                </div>
+                
+                <div class="absolute bottom-4 right-4 z-20 glassmorphism py-1 px-2.5 rounded-lg border border-white/5 flex items-center gap-2 text-[10px] text-gray-400 font-mono">
+                    <i class="fa-solid fa-hand-pointer text-brandCyan"></i> DRAG TO ROTATE
+                </div>
+
+                <!-- Main Three.js Container -->
+                <div class="w-full h-full rounded-3xl overflow-hidden glassmorphism relative border border-white/10 shadow-2xl">
+                    <canvas id="threeCanvas" class="w-full h-full cursor-grab active:cursor-grabbing"></canvas>
+                </div>
+                
+                <!-- Background ambient decorative glows -->
+                <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-brandOrange to-brandCyan opacity-10 group-hover:opacity-20 blur-xl transition-all duration-700 -z-10"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Three Corporate Pillars Sector Hub -->
+    <section id="pillars" class="py-24 relative overflow-hidden bg-brandCharcoal/40">
+        <!-- Structural Background grid patterns -->
+        <div class="absolute inset-0 bg-[radial-gradient(#1e2229_1.5px,transparent_1.5px)] [background-size:24px_24px] opacity-65"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <!-- Header layout with split visual element -->
+            <div class="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-16 gap-6">
+                <div class="flex flex-col gap-3">
+                    <span class="text-brandOrange font-heading font-black tracking-widest text-xs">STRUCTURAL DIVISION</span>
+                    <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">
+                        The Three Pillars of <br>
+                        Radiant Operations
+                    </h2>
+                    <div class="w-20 h-1.5 bg-brandOrange rounded-full"></div>
+                </div>
+                <p class="text-gray-400 max-w-lg leading-relaxed text-sm sm:text-base">
+                    By combining industrial physical power with state-of-the-art tech frameworks, we enable Ethiopian enterprises and modern agencies to access elite, high-integrity solutions under a single umbrella.
+                </p>
+            </div>
+
+            <!-- Staggered 3-Column Interactive Layout Split with specific details -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Column 1: Electromechanical Engineering -->
+                <div class="group relative rounded-3xl overflow-hidden min-h-[500px] flex flex-col justify-between p-8 transition-all duration-500 border border-gray-800 bg-gradient-to-b from-brandCharcoal to-brandOnyx hover:border-brandOrange/50 hover:shadow-2xl hover:shadow-brandOrange/10 transform hover:-translate-y-2">
+                    <!-- Overlay background shape simulating machine design -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,85,0,0.15),transparent_60%)]"></div>
+                    
+                    <!-- Core Heading & Icon -->
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-brandOrange/10 border border-brandOrange/30 flex items-center justify-center text-brandOrange text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-gears animate-[spin_10s_linear_infinite]"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-4">Electromechanical<br>Engineering</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Precision assembly, robust industrial frameworks, state-of-the-art heating & cooling setups customized for factories, commercial retail blocks, and private complexes.
+                        </p>
+                    </div>
+
+                    <!-- Detailed Services Bullet Points list -->
+                    <div class="relative z-10">
+                        <ul class="space-y-4 mb-8 border-t border-gray-800 pt-6 text-xs text-gray-300">
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Installation of Machineries
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Assembling industrial, commercial, and residential systems from small to large scale setups.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> AC, Central Boiler & Pumps
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Comprehensive system installation and structural HVAC layouts for office blocks and housing.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Industrial Facilities
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Delivering highly robust and efficient structures optimized for warehouses and factories.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Preventative Maintenance
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Systematic oversight of existing machineries within strict corporate budget constraints.</span>
+                            </li>
+                        </ul>
+                        <button onclick="openServicesModal('electromechanical')" class="w-full justify-center bg-transparent border border-gray-850 hover:border-brandOrange group-hover:bg-brandOrange group-hover:text-white hover:text-white text-gray-300 font-heading font-bold text-xs tracking-wider py-3.5 rounded-xl flex items-center gap-2 transition-all">
+                            LEARN MORE <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Column 2: Software & IT Solutions -->
+                <div class="group relative rounded-3xl overflow-hidden min-h-[500px] flex flex-col justify-between p-8 transition-all duration-500 border border-gray-800 bg-gradient-to-b from-brandCharcoal to-brandOnyx hover:border-brandCyan/50 hover:shadow-2xl hover:shadow-brandCyan/10 transform hover:-translate-y-2">
+                    <!-- Overlay background shape simulating digital networks -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,168,204,0.15),transparent_60%)]"></div>
+
+                    <!-- Core Heading & Icon -->
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-brandCyan/10 border border-brandCyan/30 flex items-center justify-center text-brandCyan text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-network-wired"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-4">Software &<br>IT Solutions</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            Constructing custom developer solutions, securing enterprise software, deploying local office configurations, and building high-performance iOS & Android products.
+                        </p>
+                    </div>
+
+                    <!-- Detailed Services Bullet Points list -->
+                    <div class="relative z-10">
+                        <ul class="space-y-4 mb-8 border-t border-gray-800 pt-6 text-xs text-gray-300">
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandCyan"></span> Web App & Web Development
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Developing responsive, modern, aesthetic, and fully scalable web interfaces for B2B.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandCyan"></span> Mobile Application Dev
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Deploying highly interactive, modern iOS & Android apps with seamless database setups.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandCyan"></span> Cyber Security Systems
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Protecting assets via threat mitigation, audits, and secure local firewalls by Radiant Cyber Solutions.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandCyan"></span> Network Installation
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Physical infrastructure routing, server rack organization, and robust office setups.</span>
+                            </li>
+                        </ul>
+                        <button onclick="openServicesModal('software')" class="w-full justify-center bg-transparent border border-gray-850 hover:border-brandCyan group-hover:bg-brandCyan group-hover:text-white hover:text-white text-gray-300 font-heading font-bold text-xs tracking-wider py-3.5 rounded-xl flex items-center gap-2 transition-all">
+                            LEARN MORE <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Column 3: Construction & Interior Design -->
+                <div class="group relative rounded-3xl overflow-hidden min-h-[500px] flex flex-col justify-between p-8 transition-all duration-500 border border-gray-800 bg-gradient-to-b from-brandCharcoal to-brandOnyx hover:border-brandOrange/50 hover:shadow-2xl hover:shadow-brandOrange/10 transform hover:-translate-y-2">
+                    <!-- Overlay background shape simulating blueprint drawing -->
+                    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,85,0,0.15),transparent_60%)]"></div>
+
+                    <!-- Core Heading & Icon -->
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-2xl bg-brandOrange/10 border border-brandOrange/30 flex items-center justify-center text-brandOrange text-2xl mb-6 shadow-inner">
+                            <i class="fa-solid fa-compass-drafting"></i>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mb-4">Construction &<br>Architecture</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed mb-6">
+                            End-to-end building development, aesthetic and high-performance customized structural interiors, active wood workshops, and expert structural blueprints.
+                        </p>
+                    </div>
+
+                    <!-- Detailed Services Bullet Points list -->
+                    <div class="relative z-10">
+                        <ul class="space-y-4 mb-8 border-t border-gray-800 pt-6 text-xs text-gray-300">
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Structural Building Construction
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Constructing residential complexes and medium density commercial architectures.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Interior Design & Furnishing
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Aesthetic spaces, corporate workspaces, and co-working units custom designed.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Wood & Metal Workshops
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Specialized aluminum frame workshops and precision-molded custom woodwork design.</span>
+                            </li>
+                            <li class="flex flex-col gap-1">
+                                <span class="font-bold text-white flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-brandOrange"></span> Project Management
+                                </span>
+                                <span class="text-[11px] text-gray-400 pl-3">Supervision of structural execution maintaining strict timeline and budget controls.</span>
+                            </li>
+                        </ul>
+                        <button onclick="openServicesModal('construction')" class="w-full justify-center bg-transparent border border-gray-850 hover:border-brandOrange group-hover:bg-brandOrange group-hover:text-white hover:text-white text-gray-300 font-heading font-bold text-xs tracking-wider py-3.5 rounded-xl flex items-center gap-2 transition-all">
+                            LEARN MORE <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trust & Compliance Section -->
+    <section id="compliance" class="py-20 relative overflow-hidden bg-brandOnyx">
+        <!-- Abstract shape backgrounds -->
+        <div class="absolute top-1/2 right-0 transform translate-y-[-50%] w-96 h-96 bg-brandOrange/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <div class="glassmorphism rounded-3xl p-8 sm:p-12 border border-gray-800/80 relative overflow-hidden">
+                <!-- Diagonal corner label -->
+                <div class="absolute top-0 right-0 bg-brandOrange text-white text-[10px] font-heading font-black tracking-widest px-8 py-2 rotate-45 translate-x-8 translate-y-4 shadow-lg">
+                    CERTIFIED SYSTEM
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <!-- Left Columns Content -->
+                    <div class="lg:col-span-7 flex flex-col gap-6">
+                        <span class="text-brandCyan font-heading font-black tracking-widest text-xs flex items-center gap-2">
+                            <i class="fa-solid fa-shield-halved"></i> TRUST, SAFETY & QUALITY
+                        </span>
+                        <h2 class="font-heading font-black text-3xl sm:text-4xl text-white">
+                            Strict Safety Protocols & Absolute Quality Standards
+                        </h2>
+                        <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                            At Radiant Technologies, project delivery is paired with strict safety standards. We operate under a rigid zero-accident protocol, protecting our engineers, inspectors, and clients alike.
+                        </p>
+                        
+                        <!-- Mini Checklist items with custom UI layout -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-2">
+                            <div class="flex gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/10 text-green-400 flex items-center justify-center text-xs mt-1">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-bold text-white text-sm">Strict Safety Compliance</span>
+                                    <span class="text-xs text-gray-400">Regular training for on-site staff.</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/10 text-green-400 flex items-center justify-center text-xs mt-1">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-bold text-white text-sm">Rigorous Quality Checks</span>
+                                    <span class="text-xs text-gray-400">Comprehensive material evaluation standards.</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/10 text-green-400 flex items-center justify-center text-xs mt-1">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-bold text-white text-sm">Certified Engineering</span>
+                                    <span class="text-xs text-gray-400">Validated mechanics and certified developers.</span>
+                                </div>
+                            </div>
+                            <div class="flex gap-3">
+                                <div class="w-5 h-5 rounded-full bg-green-500/10 text-green-400 flex items-center justify-center text-xs mt-1">
+                                    <i class="fa-solid fa-check"></i>
+                                </div>
+                                <div class="flex flex-col">
+                                    <span class="font-bold text-white text-sm">Budget Precision</span>
+                                    <span class="text-xs text-gray-400">Ensuring zero scope creep and realistic projections.</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column Interactive Graphic Badge -->
+                    <div class="lg:col-span-5 flex flex-col items-center justify-center text-center p-6 bg-brandOnyx/80 rounded-2xl border border-gray-800">
+                        <div class="relative w-32 h-32 flex items-center justify-center mb-6">
+                            <!-- Outer rotating badge shape -->
+                            <div class="absolute inset-0 border-2 border-dashed border-brandOrange/40 rounded-full animate-[spin_20s_linear_infinite]"></div>
+                            <div class="absolute inset-2 border border-brandCyan/20 rounded-full"></div>
+                            <div class="w-20 h-20 bg-brandOrange/10 border border-brandOrange/30 rounded-full flex items-center justify-center text-brandOrange text-3xl">
+                                <i class="fa-solid fa-award"></i>
+                            </div>
+                        </div>
+                        <h3 class="font-heading font-extrabold text-xl text-white mb-2">QUALITY CONTROL</h3>
+                        <p class="text-xs text-gray-400 max-w-xs leading-relaxed">
+                            Adherence to both standard Ethiopian construction policies and elite international corporate frameworks.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects Gallery Section -->
+    <section id="projects" class="py-24 relative overflow-hidden bg-brandCharcoal/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <div class="flex flex-col items-center text-center mb-16 gap-3">
+                <span class="text-brandOrange font-heading font-black tracking-widest text-xs">PORTFOLIO SHOWCASE</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">Featured Project Experiences</h2>
+                <div class="w-16 h-1 bg-brandOrange rounded-full animate-pulse"></div>
+                <p class="text-gray-400 max-w-xl text-sm leading-relaxed mt-2">
+                    Delivering state-of-the-art office setups, aesthetic high-end architecture, and scalable technology systems throughout East Africa.
+                </p>
+            </div>
+
+            <!-- Dynamic Projects Grid Deck (Category buttons deleted) -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="projectsGrid">
+                
+                <!-- Project Card 1: Commercial (With specific requested picture & Addis Ababa, Ethiopia address) -->
+                <div class="project-card group rounded-2xl overflow-hidden border border-gray-800 bg-brandCharcoal/40 transition-all duration-500 hover:border-brandOrange/40 hover:shadow-xl">
+                    <div class="h-64 relative overflow-hidden bg-gray-900">
+                        <!-- Pinterest exact resource & premium redundant fallback -->
+                        <img src="https://i.pinimg.com/1200x/30/78/63/307863324551900142.jpg" alt="Commercial Office Setup" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brandOnyx to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brandOrange text-white text-[10px] font-heading font-black tracking-widest px-3 py-1.5 rounded-lg shadow-lg">
+                            COMMERCIAL
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-brandOrange font-bold tracking-wider">ADDIS ABABA, ETHIOPIA</span>
+                        <h3 class="font-heading font-extrabold text-xl text-white mt-1 mb-2">Modern Office Spaces</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                            Delivered custom workspace design, server room routing, and multi-zone HVAC assembly matching modern layout directives.
+                        </p>
+                        <div class="border-t border-gray-800 pt-4 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-gray-500">CLIENT COMPLIANCE SECURED</span>
+                            <span class="text-[10px] font-mono text-brandOrange">ACTIVE PIPELINE</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 2: Residential (With Addis Ababa, Ethiopia address) -->
+                <div class="project-card group rounded-2xl overflow-hidden border border-gray-800 bg-brandCharcoal/40 transition-all duration-500 hover:border-brandOrange/40 hover:shadow-xl">
+                    <div class="h-64 relative overflow-hidden bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="High-End Architectural Luxury Structure" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brandOnyx to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brandCyan text-white text-[10px] font-heading font-black tracking-widest px-3 py-1.5 rounded-lg shadow-lg">
+                            RESIDENTIAL
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-brandCyan font-bold tracking-wider">ADDIS ABABA, ETHIOPIA</span>
+                        <h3 class="font-heading font-extrabold text-xl text-white mt-1 mb-2">Modern Residential Complex</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                            Constructed high-density elite structural build featuring automated solar pump networks and luxury interior custom finishing.
+                        </p>
+                        <div class="border-t border-gray-800 pt-4 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-gray-500">ARCHITECTURAL BLUEPRINT APPLIED</span>
+                            <span class="text-[10px] font-mono text-brandCyan">COMPLETED</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Card 3: Industrial (With specific requested picture & Addis Ababa, Ethiopia address) -->
+                <div class="project-card group rounded-2xl overflow-hidden border border-gray-800 bg-brandCharcoal/40 transition-all duration-500 hover:border-brandOrange/40 hover:shadow-xl">
+                    <div class="h-64 relative overflow-hidden bg-gray-900">
+                        <!-- Pinterest exact resource & premium redundant fallback -->
+                        <img src="https://i.pinimg.com/736x/32/0c/41/320c41c402c28caba5ecb9b90fd9d55c.jpg" alt="Industrial machinery assembly" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" onerror="this.src='https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80'">
+                        <div class="absolute inset-0 bg-gradient-to-t from-brandOnyx to-transparent opacity-80"></div>
+                        <span class="absolute top-4 left-4 bg-brandOrange text-white text-[10px] font-heading font-black tracking-widest px-3 py-1.5 rounded-lg shadow-lg">
+                            INDUSTRIAL
+                        </span>
+                    </div>
+                    <div class="p-6">
+                        <span class="text-xs text-brandOrange font-bold tracking-wider">ADDIS ABABA, ETHIOPIA</span>
+                        <h3 class="font-heading font-extrabold text-xl text-white mt-1 mb-2">Industrial Machinery Assembly</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                            Rigorous operational framework setup, installing heavy processing gear, power transformers, and automated system management.
+                        </p>
+                        <div class="border-t border-gray-800 pt-4 flex items-center justify-between">
+                            <span class="text-[10px] font-mono text-gray-500">ZERO ACCIDENT RECORD KEPT</span>
+                            <span class="text-[10px] font-mono text-brandOrange">CERTIFIED</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- "Request a Similar Build" active Lead CTA -->
+            <div class="mt-16 bg-gradient-to-r from-brandCharcoal via-brandOnyx to-brandCharcoal border border-gray-800 rounded-3xl p-8 flex flex-col md:flex-row justify-between items-center gap-6 shadow-2xl">
+                <div class="flex flex-col gap-2">
+                    <h3 class="font-heading font-extrabold text-2xl text-white">Inspired by our architectural capabilities?</h3>
+                    <p class="text-xs sm:text-sm text-gray-400 max-w-lg">
+                        Select your target build parameters and let our specialists deploy a streamlined drafting scheme directly into your production line.
+                    </p>
+                </div>
+                <a href="#rfq" class="bg-brandOrange hover:bg-brandOrange/95 hover:scale-105 active:scale-95 text-white font-heading font-black text-xs tracking-wider px-8 py-4 rounded-xl transition-all shadow-lg shadow-brandOrange/25 whitespace-nowrap">
+                    START PROJECT SPECIFICATION
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Executive Leadership Section -->
+    <section id="leadership" class="py-24 relative overflow-hidden bg-brandOnyx">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <div class="flex flex-col items-center text-center mb-16 gap-3">
+                <span class="text-brandCyan font-heading font-black tracking-widest text-xs">EXECUTIVE LEADERSHIP</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white">The Minds Behind Radiant</h2>
+                <div class="w-16 h-1 bg-brandCyan rounded-full"></div>
+                <p class="text-gray-400 max-w-xl text-sm leading-relaxed mt-2">
+                    Our multi-divisional strategy is guided by highly-educated, native engineering executives combining technical excellence with regional B2B insight.
+                </p>
+            </div>
+
+            <!-- Executive Leadership Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Executive 1: Kaleb Girma -->
+                <div class="group relative rounded-3xl overflow-hidden p-8 border border-gray-800 bg-brandCharcoal/40 flex flex-col sm:flex-row gap-6 items-center transition-all duration-300 hover:border-brandOrange/50 hover:shadow-2xl">
+                    <div class="w-32 h-32 rounded-2xl overflow-hidden bg-gradient-to-tr from-brandOrange to-amber-500 flex-shrink-0 relative shadow-lg">
+                        <img src="https://i.postimg.cc/dQgWmK81/kaleb.jpg" alt="Kaleb Girma CEO" class="w-full h-full object-cover transition-all duration-500" onerror="this.src='https://placehold.co/400x400/FF5500/FFFFFF?text=Kaleb+Girma'">
+                        <div class="absolute inset-0 bg-brandOrange/10 mix-blend-multiply"></div>
+                    </div>
+                    <div class="text-center sm:text-left flex-grow">
+                        <span class="text-[10px] font-heading font-black tracking-widest text-brandOrange bg-brandOrange/10 px-2.5 py-1 rounded">CEO & MECHANICAL ENGINEER</span>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mt-3 mb-1">Kaleb Girma</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                            Driving cross-sector mechanical innovation. Specializes in custom industrial tool assemblies, thermodynamic safety systems, and manufacturing pipelines.
+                        </p>
+                        <div class="flex gap-3 justify-center sm:justify-start items-center">
+                            <a href="mailto:kalebgim@gmail.com" class="text-gray-400 hover:text-brandOrange transition-colors text-xs flex items-center gap-1.5 bg-brandOnyx/50 px-3 py-1.5 rounded-lg border border-gray-800">
+                                <i class="fa-solid fa-envelope text-brandOrange"></i>
+                                <span>kalebgim@gmail.com</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Executive 2: Eden Tesfaye -->
+                <div class="group relative rounded-3xl overflow-hidden p-8 border border-gray-800 bg-brandCharcoal/40 flex flex-col sm:flex-row gap-6 items-center transition-all duration-300 hover:border-brandCyan/50 hover:shadow-2xl">
+                    <div class="w-32 h-32 rounded-2xl overflow-hidden bg-gradient-to-tr from-brandCyan to-brandSlateBlue flex-shrink-0 relative shadow-lg">
+                        <img src="https://i.postimg.cc/L4GyBMzs/eden.jpg" alt="Eden Tesfaye Co-Founder" class="w-full h-full object-cover transition-all duration-500" onerror="this.src='https://placehold.co/400x400/00A8CC/FFFFFF?text=Eden+Tesfaye'">
+                        <div class="absolute inset-0 bg-brandCyan/10 mix-blend-multiply"></div>
+                    </div>
+                    <div class="text-center sm:text-left flex-grow">
+                        <span class="text-[10px] font-heading font-black tracking-widest text-brandCyan bg-brandCyan/10 px-2.5 py-1 rounded">CO-FOUNDER & SOFTWARE ENGINEER</span>
+                        <h3 class="font-heading font-extrabold text-2xl text-white mt-3 mb-1">Eden Tesfaye</h3>
+                        <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                            Spearheading tech stack frameworks, localized office system deployments, threat prevention architectures, and advanced custom web dashboards.
+                        </p>
+                        <div class="flex gap-3 justify-center sm:justify-start items-center">
+                            <a href="https://linkedin.com/in/eden-tesfaye-24b761222" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-brandCyan transition-colors text-xs flex items-center gap-1.5 bg-brandOnyx/50 px-3 py-1.5 rounded-lg border border-gray-800">
+                                <i class="fa-brands fa-linkedin text-brandCyan"></i>
+                                <span>LinkedIn Profile</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Two-Step Active RFQ / Lead Generation Section -->
+    <section id="rfq" class="py-24 relative overflow-hidden bg-brandCharcoal/20 border-t border-gray-800">
+        <div class="absolute inset-0 bg-[linear-gradient(to_right,#1f242d_1px,transparent_1px),linear-gradient(to_bottom,#1f242d_1px,transparent_1px)] bg-[size:6rem_6rem] opacity-20"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <!-- Left Info Panel & Corporate Info -->
+            <div class="lg:col-span-5 flex flex-col gap-6">
+                <span class="text-brandOrange font-heading font-black tracking-widest text-xs">DIRECT LINE TO ADDIS ABABA</span>
+                <h2 class="font-heading font-black text-3xl sm:text-5xl text-white leading-tight">
+                    Establish Your Next Project Frame.
+                </h2>
+                <p class="text-gray-300 text-sm sm:text-base leading-relaxed">
+                    Choose your sector of interest, outline the build scale or upload parameters, and submit an instant briefing. Submitting opens a direct communication line linked to our core administrative desk.
+                </p>
+
+                <div class="flex flex-col gap-4 mt-4 text-xs sm:text-sm">
+                    <a href="tel:0114713343" class="flex items-center gap-4 bg-brandOnyx/80 p-4 rounded-xl border border-gray-800 hover:border-brandOrange transition-colors group">
+                        <div class="w-10 h-10 rounded-lg bg-brandOrange/10 text-brandOrange flex items-center justify-center text-lg transition-transform group-hover:scale-110">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-gray-400 text-xs">OFFICIAL DESK CALL</span>
+                            <span class="font-bold text-white">0114713343</span>
+                        </div>
+                    </a>
+                    <a href="mailto:radianttechnologies73@gmail.com" class="flex items-center gap-4 bg-brandOnyx/80 p-4 rounded-xl border border-gray-800 hover:border-brandOrange transition-colors group">
+                        <div class="w-10 h-10 rounded-lg bg-brandOrange/10 text-brandOrange flex items-center justify-center text-lg transition-transform group-hover:scale-110">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-gray-400 text-xs">EMAIL INBOX</span>
+                            <span class="font-bold text-white">radianttechnologies73@gmail.com</span>
+                        </div>
+                    </a>
+                    <div class="flex items-center gap-4 bg-brandOnyx/80 p-4 rounded-xl border border-gray-800">
+                        <div class="w-10 h-10 rounded-lg bg-brandOrange/10 text-brandOrange flex items-center justify-center text-lg">
+                            <i class="fa-solid fa-map-location-dot"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-gray-400 text-xs">OFFICE LOCATION</span>
+                            <span class="font-bold text-white">Addis Ababa, Sabeh springs 201</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column 2-Step RFQ Interactive Form -->
+            <div class="lg:col-span-7">
+                <div class="glassmorphism p-6 sm:p-10 rounded-3xl border border-gray-800 shadow-2xl relative">
+                    <!-- Step Indicator Bar -->
+                    <div class="flex justify-between items-center mb-8">
+                        <span class="text-xs font-heading font-black tracking-widest text-brandOrange" id="formStepLabel">STEP 1 OF 2: SPECIFY SECTOR</span>
+                        <div class="flex gap-1">
+                            <div class="w-10 h-1.5 rounded-full bg-brandOrange transition-colors" id="stepIndicator1"></div>
+                            <div class="w-10 h-1.5 rounded-full bg-gray-800 transition-colors" id="stepIndicator2"></div>
+                        </div>
+                    </div>
+
+                    <form id="rfqForm" class="space-y-6" onsubmit="handleFormSubmission(event)">
+                        <!-- STEP 1 CONTAINER -->
+                        <div id="step1Container" class="space-y-6">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Select Primary Division of Interest</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                                    <label class="cursor-pointer flex flex-col items-center justify-center p-4 rounded-xl border-2 border-gray-800 bg-brandOnyx/50 hover:border-brandOrange/50 transition-all text-center group" id="cardSectorElectro">
+                                        <input type="radio" name="sector" value="Electromechanical" class="sr-only" checked onclick="selectSectorUI('electro')">
+                                        <i class="fa-solid fa-gears text-2xl text-gray-500 group-hover:text-brandOrange transition-colors mb-2"></i>
+                                        <span class="text-xs font-heading font-bold text-white">Electromechanical</span>
+                                    </label>
+                                    <label class="cursor-pointer flex flex-col items-center justify-center p-4 rounded-xl border-2 border-gray-800 bg-brandOnyx/50 hover:border-brandCyan/50 transition-all text-center group" id="cardSectorIT">
+                                        <input type="radio" name="sector" value="Software & IT" class="sr-only" onclick="selectSectorUI('it')">
+                                        <i class="fa-solid fa-network-wired text-2xl text-gray-500 group-hover:text-brandCyan transition-colors mb-2"></i>
+                                        <span class="text-xs font-heading font-bold text-white">Software & IT</span>
+                                    </label>
+                                    <label class="cursor-pointer flex flex-col items-center justify-center p-4 rounded-xl border-2 border-gray-800 bg-brandOnyx/50 hover:border-brandOrange/50 transition-all text-center group" id="cardSectorConst">
+                                        <input type="radio" name="sector" value="Construction" class="sr-only" onclick="selectSectorUI('const')">
+                                        <i class="fa-solid fa-compass-drafting text-2xl text-gray-500 group-hover:text-brandOrange transition-colors mb-2"></i>
+                                        <span class="text-xs font-heading font-bold text-white">Construction</span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-2">
+                                <label for="projectScale" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Project Scope / Parameters</label>
+                                <select id="projectScale" class="w-full bg-brandOnyx/80 border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandOrange transition-colors">
+                                    <option value="Small Scale (Maintenance, minor app dev, individual home outline)">Small Scale (Maintenance, minor app dev, individual home outline)</option>
+                                    <option value="Medium Enterprise (Full HVAC line, enterprise web systems, high-density residential build)" selected>Medium Enterprise (Full HVAC line, enterprise web systems, high-density residential build)</option>
+                                    <option value="Large Industrial Framework (Complete factory machinery setup, complex cyber measures)">Large Industrial Framework (Complete factory machinery setup, complex cyber measures)</option>
+                                </select>
+                            </div>
+
+                            <div class="flex flex-col gap-2">
+                                <label for="projectDesc" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Brief Project Overview</label>
+                                <textarea id="projectDesc" rows="4" class="w-full bg-brandOnyx/80 border border-gray-800 rounded-xl p-4 text-sm text-white focus:outline-none focus:border-brandOrange transition-colors placeholder-gray-600" placeholder="Please outline requirements, timelines, goals, or localized site details..."></textarea>
+                            </div>
+
+                            <button type="button" onclick="goToStep(2)" class="w-full bg-brandOrange hover:bg-brandOrange/90 text-white font-heading font-black text-xs tracking-widest py-4 rounded-xl transition-all shadow-lg shadow-brandOrange/25 flex items-center justify-center gap-2">
+                                PROCEED TO STEP 2 <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+
+                        <!-- STEP 2 CONTAINER -->
+                        <div id="step2Container" class="space-y-6 hidden">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-2">
+                                    <label for="clientName" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Full Corporate / Contact Name *</label>
+                                    <input type="text" id="clientName" required class="w-full bg-brandOnyx/80 border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandOrange transition-colors placeholder-gray-600" placeholder="e.g. Samuel Yohannes">
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <label for="clientCompany" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Company Name</label>
+                                    <input type="text" id="clientCompany" class="w-full bg-brandOnyx/80 border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandOrange transition-colors placeholder-gray-600" placeholder="e.g. East Africa Trading Co.">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div class="flex flex-col gap-2">
+                                    <label for="clientEmail" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Official Email Address *</label>
+                                    <input type="email" id="clientEmail" required class="w-full bg-brandOnyx/80 border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandOrange transition-colors placeholder-gray-600" placeholder="e.g. samuel@comp.com">
+                                </div>
+                                <div class="flex flex-col gap-2">
+                                    <label for="clientPhone" class="text-xs font-bold text-gray-300 uppercase tracking-wider">Direct Telephone Number *</label>
+                                    <input type="tel" id="clientPhone" required class="w-full bg-brandOnyx/80 border border-gray-800 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-brandOrange transition-colors placeholder-gray-600" placeholder="e.g. 0911000000">
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col gap-2">
+                                <label class="text-xs font-bold text-gray-300 uppercase tracking-wider">Design Brief / Blueprint Info</label>
+                                <div class="border-2 border-dashed border-gray-800 rounded-xl p-6 text-center bg-brandOnyx/40 cursor-pointer hover:border-brandOrange/40 transition-colors relative" onclick="simulateFileUpload()">
+                                    <input type="file" id="blueprintFile" class="hidden">
+                                    <i class="fa-solid fa-cloud-arrow-up text-2xl text-gray-500 mb-2" id="fileIcon"></i>
+                                    <p class="text-xs text-gray-400" id="fileStatusText">Drag & drop plans, or note details inside step 1 details box</p>
+                                    <p class="text-[10px] text-gray-600 mt-1">PDF, DWG, PNG formats up to 15MB</p>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-4">
+                                <button type="button" onclick="goToStep(1)" class="w-1/3 border border-gray-800 hover:border-gray-700 hover:bg-brandOnyx/50 text-white font-heading font-black text-xs tracking-widest py-4 rounded-xl transition-all">
+                                    BACK
+                                </button>
+                                <button type="submit" class="w-2/3 bg-brandOrange hover:bg-brandOrange/90 text-white font-heading font-black text-xs tracking-widest py-4 rounded-xl transition-all shadow-lg shadow-brandOrange/25 flex items-center justify-center gap-2">
+                                    SEND QUOTE EMAIL <i class="fa-solid fa-paper-plane"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Local Office Info Section -->
+    <section class="py-12 relative overflow-hidden bg-brandOnyx border-t border-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Sabeh Springs Office Information Card -->
+                <div class="lg:col-span-4 glassmorphism p-6 rounded-2xl border border-gray-800">
+                    <span class="text-[10px] font-heading font-black tracking-widest text-brandOrange">SABEH SPRINGS OFFICE</span>
+                    <h3 class="font-heading font-extrabold text-xl text-white mt-1 mb-3">Addis Ababa Head Office</h3>
+                    <p class="text-xs text-gray-400 leading-relaxed mb-4">
+                        We welcome prospective B2B clients, regional structural inspectors, and strategic engineering partners to visit our administrative facilities in Addis Ababa.
+                    </p>
+                    <div class="text-xs text-gray-300 space-y-2">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-location-dot text-brandOrange"></i> Sabeh springs 201, Addis Ababa, Ethiopia
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-clock text-brandCyan"></i> Mon - Sat: 8:00 AM - 6:00 PM
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <a href="https://maps.app.goo.gl/B56YFyA8t2UE3HSc7" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-brandOrange/15 border border-brandOrange/35 text-white hover:bg-brandOrange text-xs font-bold tracking-wider px-4 py-2.5 rounded-xl transition-all">
+                            <i class="fa-solid fa-diamond-turn-right text-brandOrange"></i> GET DIRECTIONS
+                        </a>
+                    </div>
+                </div>
+                
+                <!-- Google Maps Embed paired with redirection pointer -->
+                <div class="lg:col-span-8 h-64 rounded-2xl overflow-hidden relative border border-gray-800">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d126115.06649721315!2d38.69705354924151!3d8.96317684033331!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x164b85cef5ab402d%3A0x8467b6b037a24d49!2sAddis%20Ababa%20City%20Administration!5e0!3m2!1sen!2set!4v1719245129420!5m2!1sen!2set" 
+                        class="w-full h-full border-0 grayscale filter contrast-125 opacity-70" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                    <div class="absolute inset-0 bg-gradient-to-r from-brandOnyx/50 to-transparent pointer-events-none"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Direct Action Footer -->
+    <footer class="bg-brandOnyx pt-16 pb-8 border-t border-gray-900 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <!-- Branding and tagline column -->
+                <div class="flex flex-col gap-4">
+                    <a href="#home" class="flex items-center gap-3">
+                        <div class="w-10 h-10 flex items-center justify-center bg-brandOrange rotate-45 rounded shadow-lg shadow-brandOrange/35">
+                            <span class="-rotate-45 font-heading font-black text-white text-lg">R</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-extrabold tracking-wider text-white text-base">RADIANT</span>
+                            <span class="text-[9px] text-brandOrange tracking-[0.25em] font-semibold">TECHNOLOGIES</span>
+                        </div>
+                    </a>
+                    <p class="text-xs text-gray-500 leading-relaxed">
+                        Where you find Quality, quick response, and a reliable engineering & software deployment partnership.
+                    </p>
+                </div>
+
+                <!-- Column 2: Our Services Direct Links -->
+                <div class="flex flex-col gap-4">
+                    <h4 class="font-heading font-black text-xs text-white tracking-widest uppercase">OUR DEPARTMENTS</h4>
+                    <nav class="flex flex-col gap-2.5 text-xs text-gray-400">
+                        <a href="#pillars" class="hover:text-brandOrange transition-colors">Electromechanical Assemblies</a>
+                        <a href="#pillars" class="hover:text-brandCyan transition-colors">Custom Software & Dev</a>
+                        <a href="#pillars" class="hover:text-brandOrange transition-colors">Residential Construction</a>
+                        <a href="#pillars" class="hover:text-brandCyan transition-colors">Cyber Security Defense</a>
+                    </nav>
+                </div>
+
+                <!-- Column 3: Quick Navigation -->
+                <div class="flex flex-col gap-4">
+                    <h4 class="font-heading font-black text-xs text-white tracking-widest uppercase">QUICK NAVIGATION</h4>
+                    <nav class="flex flex-col gap-2.5 text-xs text-gray-400">
+                        <a href="#home" class="hover:text-brandOrange transition-colors">Top Overview</a>
+                        <a href="#pillars" class="hover:text-brandOrange transition-colors">The Three Pillars</a>
+                        <a href="#compliance" class="hover:text-brandOrange transition-colors">Trust & Certification</a>
+                        <a href="#projects" class="hover:text-brandOrange transition-colors">Historical Portfolios</a>
+                    </nav>
+                </div>
+
+                <!-- Column 4: Location Info -->
+                <div class="flex flex-col gap-4 text-xs text-gray-400">
+                    <h4 class="font-heading font-black text-xs text-white tracking-widest uppercase">OFFICIAL DESK</h4>
+                    <p class="leading-relaxed">
+                        Addis Ababa, Sabeh springs 201<br>
+                        Tel: <a href="tel:0114713343" class="text-white hover:text-brandOrange">0114713343</a><br>
+                        Mail: <a href="mailto:radianttechnologies73@gmail.com" class="text-white hover:text-brandOrange">radianttechnologies73@gmail.com</a>
+                    </p>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-900 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+                <p class="text-[10px] text-gray-600 tracking-wide text-center sm:text-left">
+                    &copy; 2026 Radiant Technologies Company. All Rights Reserved. Engineered with precision.
+                </p>
+                <div class="flex gap-4 text-xs text-gray-500">
+                    <a href="#" class="hover:text-white transition-colors">Privacy Policy</a>
+                    <span class="text-gray-800">|</span>
+                    <a href="#" class="hover:text-white transition-colors">Terms of Operations</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Services Modal Overlay (Single File Standard Layout) -->
+    <div id="servicesModal" class="fixed inset-0 z-50 overflow-y-auto hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+        <div class="relative w-full max-w-2xl bg-brandCharcoal rounded-3xl border border-gray-800 p-6 sm:p-10 shadow-2xl text-left overflow-hidden">
+            <!-- Modal Close -->
+            <button onclick="closeServicesModal()" class="absolute top-6 right-6 text-gray-400 hover:text-white text-xl focus:outline-none">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Dynamic Modal Content Injection Box -->
+            <div id="modalContentContainer"></div>
+        </div>
+    </div>
+
+    <!-- Simple Custom Toast container to replace window alert actions -->
+    <div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
+
+    <script>
+        // DOM Handles
+        const mainHeader = document.getElementById('mainHeader');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileDrawer = document.getElementById('mobileDrawer');
+        const bar1 = document.getElementById('bar1');
+        const bar2 = document.getElementById('bar2');
+        const bar3 = document.getElementById('bar3');
+
+        // Scroll state styling for navigation header bar
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 20) {
+                mainHeader.classList.add('py-2');
+                mainHeader.classList.remove('py-4');
+            } else {
+                mainHeader.classList.add('py-4');
+                mainHeader.classList.remove('py-2');
+            }
+        });
+
+        // Mobile drawer toggling mechanisms
+        let isDrawerOpen = false;
+        mobileMenuBtn.addEventListener('click', () => {
+            isDrawerOpen = !isDrawerOpen;
+            if (isDrawerOpen) {
+                mobileDrawer.classList.remove('translate-x-full');
+                bar1.classList.add('rotate-45', 'translate-y-[6px]');
+                bar2.classList.add('opacity-0');
+                bar3.classList.add('-rotate-45', '-translate-y-[6px]');
+            } else {
+                mobileDrawer.classList.add('translate-x-full');
+                bar1.classList.remove('rotate-45', 'translate-y-[6px]');
+                bar2.classList.remove('opacity-0');
+                bar3.classList.remove('-rotate-45', '-translate-y-[6px]');
+            }
+        });
+
+        // Auto collapse drawer on page link actions
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                isDrawerOpen = false;
+                mobileDrawer.classList.add('translate-x-full');
+                bar1.classList.remove('rotate-45', 'translate-y-[6px]');
+                bar2.classList.remove('opacity-0');
+                bar3.classList.remove('-rotate-45', '-translate-y-[6px]');
+            });
+        });
+
+        // Three.js Interactive Setup
+        let scene, camera, renderer, currentActiveMeshGroup;
+        let mechanicalMeshGroup, digitalMeshGroup, constructionMeshGroup;
+        let isDragging = false;
+        let previousMousePosition = { x: 0, y: 0 };
+
+        // Initialize Three.js Scene, Camera, and Renderer
+        function initThreeEngine() {
+            const container = document.getElementById('threeCanvas').parentElement;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            scene = new THREE.Scene();
+            scene.background = null; // Transparent Canvas to match background slate
+
+            camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 100);
+            camera.position.z = 15;
+
+            renderer = new THREE.WebGLRenderer({ canvas: document.getElementById('threeCanvas'), alpha: true, antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Lighting Design
+            const ambientLight = new THREE.AmbientLight(0xffffff, 0.4);
+            scene.add(ambientLight);
+
+            const directionalLight1 = new THREE.DirectionalLight(0xff5500, 1.2); // Core Vibrant Orange Accent Light
+            directionalLight1.position.set(5, 5, 5);
+            scene.add(directionalLight1);
+
+            const directionalLight2 = new THREE.DirectionalLight(0x00a8cc, 1.0); // Core Digital Cyan Accent Light
+            directionalLight2.position.set(-5, -5, 5);
+            scene.add(directionalLight2);
+
+            // Create Pillar Meshes
+            buildMechanicalMesh();
+            buildDigitalMesh();
+            buildConstructionMesh();
+
+            // Setup Default Scene Group
+            currentActiveMeshGroup = mechanicalMeshGroup;
+            scene.add(currentActiveMeshGroup);
+
+            // Drag Controls setup
+            const canvasEl = document.getElementById('threeCanvas');
+            canvasEl.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            canvasEl.addEventListener('mousemove', (e) => {
+                if (!isDragging) return;
+                const deltaMove = {
+                    x: e.clientX - previousMousePosition.x,
+                    y: e.clientY - previousMousePosition.y
+                };
+
+                if (currentActiveMeshGroup) {
+                    currentActiveMeshGroup.rotation.y += deltaMove.x * 0.01;
+                    currentActiveMeshGroup.rotation.x += deltaMove.y * 0.01;
+                }
+
+                previousMousePosition = { x: e.clientX, y: e.clientY };
+            });
+
+            window.addEventListener('mouseup', () => { isDragging = false; });
+
+            // Touch support for drag controls
+            canvasEl.addEventListener('touchstart', (e) => {
+                isDragging = true;
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            });
+
+            canvasEl.addEventListener('touchmove', (e) => {
+                if (!isDragging) return;
+                const deltaMove = {
+                    x: e.touches[0].clientX - previousMousePosition.x,
+                    y: e.touches[0].clientY - previousMousePosition.y
+                };
+
+                if (currentActiveMeshGroup) {
+                    currentActiveMeshGroup.rotation.y += deltaMove.x * 0.01;
+                    currentActiveMeshGroup.rotation.x += deltaMove.y * 0.01;
+                }
+
+                previousMousePosition = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+            });
+
+            window.addEventListener('touchend', () => { isDragging = false; });
+
+            // Run Rendering Loop
+            animateLoop();
+        }
+
+        // 3D Objects Setup - Group 1: Electromechanical (Rotating Wireframe Complex Gear System)
+        function buildMechanicalMesh() {
+            mechanicalMeshGroup = new THREE.Group();
+            
+            // Outer gear ring
+            const ringGeometry = new THREE.TorusGeometry(3.2, 0.4, 16, 100);
+            const ringMaterial = new THREE.MeshPhongMaterial({ color: 0xff5500, wireframe: true });
+            const mainRing = new THREE.Mesh(ringGeometry, ringMaterial);
+            mechanicalMeshGroup.add(mainRing);
+
+            // Interlocking inner gears
+            const innerGears = [];
+            for (let i = 0; i < 3; i++) {
+                const gearGeometry = new THREE.TorusGeometry(1.2, 0.25, 8, 24);
+                const gearMaterial = new THREE.MeshPhongMaterial({ color: 0xcccccc, wireframe: true });
+                const subGear = new THREE.Mesh(gearGeometry, gearMaterial);
+                
+                // Offset gear alignments
+                const angle = (i / 3) * Math.PI * 2;
+                subGear.position.set(Math.cos(angle) * 1.8, Math.sin(angle) * 1.8, 0);
+                subGear.rotation.z = angle;
+                innerGears.push(subGear);
+                mechanicalMeshGroup.add(subGear);
+            }
+
+            // Central core drive cylinder
+            const centralGeo = new THREE.CylinderGeometry(0.5, 0.5, 3, 32);
+            const centralMat = new THREE.MeshPhongMaterial({ color: 0xffffff, wireframe: true });
+            const coreDrive = new THREE.Mesh(centralGeo, centralMat);
+            coreDrive.rotation.x = Math.PI / 2;
+            mechanicalMeshGroup.add(coreDrive);
+        }
+
+        // 3D Objects Setup - Group 2: Software & IT Solutions (Dynamic Node Network Structure)
+        function buildDigitalMesh() {
+            digitalMeshGroup = new THREE.Group();
+
+            // Core tech cube wireframe
+            const boxGeo = new THREE.BoxGeometry(3.5, 3.5, 3.5, 3, 3, 3);
+            const boxMat = new THREE.MeshPhongMaterial({ color: 0x00a8cc, wireframe: true });
+            const mainBoxMesh = new THREE.Mesh(boxGeo, boxMat);
+            digitalMeshGroup.add(mainBoxMesh);
+
+            // Scattered Floating node vertices points
+            const pointsCount = 45;
+            const pointsGeo = new THREE.BufferGeometry();
+            const pointsPositions = new Float32Array(pointsCount * 3);
+
+            for (let i = 0; i < pointsCount * 3; i++) {
+                pointsPositions[i] = (Math.random() - 0.5) * 6.5;
+            }
+
+            pointsGeo.setAttribute('position', new THREE.BufferAttribute(pointsPositions, 3));
+            const pointsMat = new THREE.PointsMaterial({ color: 0xffffff, size: 0.2 });
+            const nodeNetworkPoints = new THREE.Points(pointsGeo, pointsMat);
+            digitalMeshGroup.add(nodeNetworkPoints);
+        }
+
+        // 3D Objects Setup - Group 3: Construction & Interior (Blueprint Wireframe Cylinder Grid)
+        function buildConstructionMesh() {
+            constructionMeshGroup = new THREE.Group();
+
+            // Architectural cylinder skeleton layout
+            const blueprintCylinderGeo = new THREE.CylinderGeometry(2.5, 2.5, 5, 12, 10, true);
+            const blueprintCylinderMat = new THREE.MeshPhongMaterial({ color: 0xffaa00, wireframe: true });
+            const structureSkeleton = new THREE.Mesh(blueprintCylinderGeo, blueprintCylinderMat);
+            constructionMeshGroup.add(structureSkeleton);
+
+            // Surrounding skeletal building cube outline frames
+            const cubeFrameGeo = new THREE.BoxGeometry(4.5, 4.5, 4.5);
+            const cubeFrameMat = new THREE.MeshPhongMaterial({ color: 0x777777, wireframe: true });
+            const wireframeOutline = new THREE.Mesh(cubeFrameGeo, cubeFrameMat);
+            constructionMeshGroup.add(wireframeOutline);
+        }
+
+        // Main animation state loops
+        function animateLoop() {
+            requestAnimationFrame(animateLoop);
+
+            // Auto-rotate current scene group
+            if (currentActiveMeshGroup && !isDragging) {
+                currentActiveMeshGroup.rotation.y += 0.006;
+                currentActiveMeshGroup.rotation.x += 0.003;
+            }
+
+            renderer.render(scene, camera);
+        }
+
+        // Handle Responsive Resize
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('threeCanvas').parentElement;
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+        });
+
+        // Trigger switch between 3D Hero Scenes
+        function switchHeroScene(divisionType) {
+            // Remove current group
+            if (currentActiveMeshGroup) {
+                scene.remove(currentActiveMeshGroup);
+            }
+
+            // Reset tab button selections styles
+            document.querySelectorAll('.hero-tab-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-brandOrange', 'text-white', 'border-brandOrange');
+                btn.classList.add('border-gray-800', 'bg-brandCharcoal/60', 'text-gray-400');
+            });
+
+            const statusText = document.getElementById('canvasStatusText');
+
+            if (divisionType === 'electro') {
+                currentActiveMeshGroup = mechanicalMeshGroup;
+                statusText.innerText = "ACTIVE SYSTEM: GEARBOX ENGINE";
+                document.getElementById('heroTabElectro').classList.add('active', 'bg-brandOrange', 'text-white', 'border-brandOrange');
+            } else if (divisionType === 'it') {
+                currentActiveMeshGroup = digitalMeshGroup;
+                statusText.innerText = "ACTIVE SYSTEM: CLOUD DATABASE CUBE";
+                document.getElementById('heroTabIT').classList.add('active', 'bg-brandOrange', 'text-white', 'border-brandOrange');
+            } else if (divisionType === 'const') {
+                currentActiveMeshGroup = constructionMeshGroup;
+                statusText.innerText = "ACTIVE SYSTEM: BLUEPRINT SKELETON";
+                document.getElementById('heroTabConst').classList.add('active', 'bg-brandOrange', 'text-white', 'border-brandOrange');
+            }
+
+            scene.add(currentActiveMeshGroup);
+            showToast(`Render View: Loaded ${divisionType.toUpperCase()} interactive engine.`, 'info');
+        }
+
+        // RFQ/Lead capture Form step-based navigation
+        let currentFormStep = 1;
+
+        function goToStep(step) {
+            if (step === 2) {
+                // Perform micro validations
+                const desc = document.getElementById('projectDesc').value.trim();
+                if (desc === "") {
+                    showToast("Please provide a short summary of requirements first.", "warning");
+                    return;
+                }
+                
+                // Show Step 2
+                document.getElementById('step1Container').classList.add('hidden');
+                document.getElementById('step2Container').classList.remove('hidden');
+                document.getElementById('formStepLabel').innerText = "STEP 2 OF 2: CONTACT METRICS";
+                document.getElementById('stepIndicator2').classList.remove('bg-gray-800');
+                document.getElementById('stepIndicator2').classList.add('bg-brandOrange');
+                currentFormStep = 2;
+            } else if (step === 1) {
+                // Return to Step 1
+                document.getElementById('step2Container').classList.add('hidden');
+                document.getElementById('step1Container').classList.remove('hidden');
+                document.getElementById('formStepLabel').innerText = "STEP 1 OF 2: SPECIFY SECTOR";
+                document.getElementById('stepIndicator2').classList.remove('bg-brandOrange');
+                document.getElementById('stepIndicator2').classList.add('bg-gray-800');
+                currentFormStep = 1;
+            }
+        }
+
+        // Change structural outline focus depending on sector chosen
+        function selectSectorUI(sectorType) {
+            const electroCard = document.getElementById('cardSectorElectro');
+            const itCard = document.getElementById('cardSectorIT');
+            const constCard = document.getElementById('cardSectorConst');
+
+            electroCard.classList.remove('border-brandOrange');
+            itCard.classList.remove('border-brandCyan');
+            constCard.classList.remove('border-brandOrange');
+
+            if (sectorType === 'electro') {
+                electroCard.classList.add('border-brandOrange');
+            } else if (sectorType === 'it') {
+                itCard.classList.add('border-brandCyan');
+            } else if (sectorType === 'const') {
+                constCard.classList.add('border-brandOrange');
+            }
+        }
+
+        // Simulate File Upload
+        function simulateFileUpload() {
+            document.getElementById('blueprintFile').click();
+        }
+
+        document.getElementById('blueprintFile').addEventListener('change', (e) => {
+            const fileName = e.target.files[0]?.name;
+            if (fileName) {
+                document.getElementById('fileIcon').className = "fa-solid fa-file-circle-check text-2xl text-green-400 mb-2";
+                document.getElementById('fileStatusText').innerHTML = `Selected brief file: <strong class="text-white">${fileName}</strong>`;
+                showToast("Architectural brief uploaded successfully.", "success");
+            }
+        });
+
+        // Dynamic RFQ Form submission processing - Constructs direct mailto structure
+        function handleFormSubmission(event) {
+            event.preventDefault();
+
+            // Form Fields values retrieval
+            const clientName = document.getElementById('clientName').value;
+            const clientCompany = document.getElementById('clientCompany').value || "Not Specified";
+            const clientEmail = document.getElementById('clientEmail').value;
+            const clientPhone = document.getElementById('clientPhone').value;
+            const sectorType = document.querySelector('input[name="sector"]:checked').value;
+            const projectScale = document.getElementById('projectScale').value;
+            const projectDesc = document.getElementById('projectDesc').value;
+
+            // Generate Mailto Dynamic Link
+            const emailSubject = encodeURIComponent(`RFQ: ${sectorType} Project Proposal Request - ${clientCompany}`);
+            const emailBody = encodeURIComponent(
+                `Dear Radiant Technologies Team,\n\n` +
+                `I am writing to request a project quotation with the following parameters:\n\n` +
+                `--------------------------------------------------\n` +
+                `Contact Name: ${clientName}\n` +
+                `Company: ${clientCompany}\n` +
+                `Primary Division: ${sectorType}\n` +
+                `Project Scale: ${projectScale}\n` +
+                `Telephone: ${clientPhone}\n` +
+                `Email: ${clientEmail}\n` +
+                `--------------------------------------------------\n\n` +
+                `Project Requirements Overview:\n` +
+                `"${projectDesc}"\n\n` +
+                `Please review these specifications and provide a draft proposal outline.\n\n` +
+                `Best regards,\n` +
+                `${clientName}`
+            );
+
+            showToast(`Opening your email application to forward quote details directly!`, "success");
+
+            // Redirect window to active client-side mailto handler
+            setTimeout(() => {
+                window.location.href = `mailto:radianttechnologies73@gmail.com?subject=${emailSubject}&body=${emailBody}`;
+            }, 800);
+            
+            // Revert back to Step 1 with clean states
+            document.getElementById('rfqForm').reset();
+            document.getElementById('fileIcon').className = "fa-solid fa-cloud-arrow-up text-2xl text-gray-500 mb-2";
+            document.getElementById('fileStatusText').innerText = "Drag & drop structural plans, or note details inside step 1 details box";
+            goToStep(1);
+        }
+
+        // Dynamic Services Modal Population
+        const servicesData = {
+            electromechanical: {
+                title: "Electromechanical Engineering",
+                subtitle: "Vast mechanical power engineered cleanly",
+                description: "We assemble and deploy functional heavy machinery, AC lines, and boiler integrations for robust warehouses, private multi-family setups, and commercial offices.",
+                points: [
+                    { title: "Installation of Machineries", desc: "Assembly and installation of industrial, commercial, and residential machinery from small to large-scale frameworks." },
+                    { title: "AC, Central Boiler, and Pump Systems", desc: "Installation & upkeep for retail, office, and residential complexes ensuring premium functional flow." },
+                    { title: "Industrial Projects", desc: "Specialized structures for warehouse layouts and factory hubs optimizing local compliance standard directives." },
+                    { title: "Preventative Maintenance Operations", desc: "Systematic checkups of existing machines inside your operational budget parameters." }
+                ],
+                badgeColor: "brandOrange"
+            },
+            software: {
+                title: "Software & IT Solutions",
+                subtitle: "High-performance digital transformation",
+                description: "Modern, high-converting platforms designed from scratch, robust cyber defense infrastructure, and local workspace system layouts deployed reliably.",
+                points: [
+                    { title: "Web App & Custom Website Dev", desc: "Highly-scalable modern platforms using modern technology frameworks optimized for desktop and mobile views." },
+                    { title: "Mobile App Engineering", desc: "Secure and interactive native iOS & Android applications with dynamic database integrations." },
+                    { title: "Radiant Cyber Security Systems", desc: "Continuous surveillance and security measures defending operational networks from exterior cyber threats." },
+                    { title: "Network Installation & Routing", desc: "Physical server setups, cable alignments, and reliable localized office networks." }
+                ],
+                badgeColor: "brandCyan"
+            },
+            construction: {
+                title: "Construction & Architecture",
+                subtitle: "Building the physical future of Ethiopia",
+                description: "Certified architectural projects, luxury interior custom finishing, aluminum woodworking, and timeline-controlled construction execution.",
+                points: [
+                    { title: "Building Construction", desc: "High-integrity residential structures and medium-density architectural properties." },
+                    { title: "Interior Design & Furnishing", desc: "Aesthetic spaces, corporate layouts, and co-working environments customized cleanly." },
+                    { title: "Aluminum & Wood Workshops", desc: "Precision aluminum framing and wood finishing for windows, glass partitions, and specialized fixtures." },
+                    { title: "Project Management Framework", desc: "Rigorous planning, site validation, and timeline compliance with minimal structural waste." }
+                ],
+                badgeColor: "brandOrange"
+            }
+        };
+
+        function openServicesModal(sectorKey) {
+            const data = servicesData[sectorKey];
+            if (!data) return;
+
+            const modal = document.getElementById('servicesModal');
+            const container = document.getElementById('modalContentContainer');
+
+            const colorHex = data.badgeColor === 'brandOrange' ? '#FF5500' : '#00A8CC';
+
+            // Construct html structure
+            let htmlContent = `
+                <div class="flex items-center gap-3 mb-4">
+                    <span class="px-3 py-1 text-[10px] font-heading font-black tracking-widest text-white rounded-md" style="background-color: ${colorHex}">RADIANT PILLAR</span>
+                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">${data.title}</h3>
+                </div>
+                <p class="text-sm text-gray-400 mb-6 italic">"${data.subtitle}"</p>
+                <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-8">${data.description}</p>
+                
+                <h4 class="font-heading font-bold text-xs tracking-widest text-white mb-4 uppercase border-b border-gray-800 pb-2">KEY PILLAR SECTIONS</h4>
+                <div class="space-y-6">
+            `;
+
+            data.points.forEach(p => {
+                htmlContent += `
+                    <div class="flex gap-4">
+                        <div class="w-2 h-2 rounded-full mt-1.5 flex-shrink-0" style="background-color: ${colorHex}"></div>
+                        <div class="flex flex-col">
+                            <span class="font-heading font-extrabold text-sm text-white">${p.title}</span>
+                            <span class="text-xs text-gray-400 mt-1 leading-relaxed">${p.desc}</span>
+                        </div>
+                    </div>
+                `;
+            });
+
+            htmlContent += `
+                </div>
+                <div class="mt-8 pt-6 border-t border-gray-800 flex flex-col sm:flex-row gap-4 items-center justify-between">
+                    <span class="text-xs text-gray-500">Need specific customized pricing?</span>
+                    <a href="#rfq" onclick="closeServicesModal()" class="w-full sm:w-auto text-center px-6 py-3 rounded-xl font-heading font-bold text-xs tracking-wider text-white transition-all shadow-lg" style="background-color: ${colorHex}">
+                        REQUEST PILLAR QUOTE
+                    </a>
+                </div>
+            `;
+
+            container.innerHTML = htmlContent;
+            modal.classList.remove('hidden');
+        }
+
+        function closeServicesModal() {
+            document.getElementById('servicesModal').classList.add('hidden');
+        }
+
+        // Close services modal if client clicks container backdrop overlay
+        document.getElementById('servicesModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('servicesModal')) {
+                closeServicesModal();
+            }
+        });
+
+        // UI Custom Toast Alerts Logic
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            
+            toast.className = `glassmorphism border p-4 rounded-xl shadow-2xl flex items-start gap-3 transition-all duration-300 transform translate-y-2 pointer-events-auto`;
+            
+            let iconMarkup = '';
+            if (type === 'success') {
+                toast.classList.add('border-green-500/20');
+                iconMarkup = '<i class="fa-solid fa-circle-check text-green-400 mt-0.5"></i>';
+            } else if (type === 'info') {
+                toast.classList.add('border-brandCyan/20');
+                iconMarkup = '<i class="fa-solid fa-circle-info text-brandCyan mt-0.5"></i>';
+            } else if (type === 'warning') {
+                toast.classList.add('border-amber-500/20');
+                iconMarkup = '<i class="fa-solid fa-triangle-exclamation text-amber-400 mt-0.5"></i>';
+            }
+
+            toast.innerHTML = `
+                ${iconMarkup}
+                <div class="flex flex-col">
+                    <p class="text-xs text-gray-200 font-medium leading-relaxed">${message}</p>
+                </div>
+            `;
+
+            container.appendChild(toast);
+
+            // Animate transition show
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2');
+                toast.classList.add('translate-y-0');
+            }, 10);
+
+            // Destroy elements after timeframe
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'scale-95');
+                setTimeout(() => {
+                    toast.remove();
+                }, 300);
+            }, 5500);
+        }
+
+        // Launch ThreeJS Visualizers upon absolute layout load
+        window.onload = function () {
+            initThreeEngine();
+            showToast("Welcome to Radiant Technologies. Explore our multi-divisional layout.", "info");
+        }
+    </script>
+</body>
+</html>
